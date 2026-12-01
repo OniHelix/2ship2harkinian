@@ -1367,14 +1367,9 @@ static void DrawStartingItemsTab() {
 
     const StartingItemCategory categoryOrder[] = { STARTING_ITEMS_INVENTORY, STARTING_ITEMS_MASK,
         STARTING_ITEMS_QUEST, STARTING_ITEMS_TRADE, STARTING_ITEMS_OWL, STARTING_ITEMS_MISC };
-    float maskColumnX = 0.0f;
     for (auto categoryId : categoryOrder) {
         const auto& category = *Rando::StaticData::StartingItemsMap.find(categoryId);
-        if (categoryId == STARTING_ITEMS_MASK) {
-            maskColumnX = ImGui::GetCursorPosX();
-        } else if (categoryId == STARTING_ITEMS_OWL) {
-            ImGui::SetCursorPosX(maskColumnX);
-        } else if (categoryId == STARTING_ITEMS_MISC &&
+        if (categoryId == STARTING_ITEMS_MISC &&
                    std::none_of(category.second.begin(), category.second.end(),
                                 [&](RandoItemId item) { return setOfItemsInPool.count(item) != 0; })) {
             continue;
@@ -1457,10 +1452,11 @@ static void DrawStartingItemsTab() {
 
             ImGui::PopStyleColor(3);
             ImGui::PopStyleVar(2);
-            ImGui::EndChild();
         }
+        ImGui::EndChild();
         ImGui::PopStyleColor(1);
-        if (category.first != STARTING_ITEMS_QUEST && category.first != STARTING_ITEMS_MISC) {
+        if (category.first != STARTING_ITEMS_QUEST && category.first != STARTING_ITEMS_MISC &&
+            category.first != STARTING_ITEMS_OWL) {
             ImGui::SameLine();
         }
     }
