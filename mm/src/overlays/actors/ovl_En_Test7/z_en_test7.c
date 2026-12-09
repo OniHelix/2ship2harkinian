@@ -683,10 +683,6 @@ void EnTest7_WarpCsWarp(EnTest7* this, PlayState* play) {
         } else if (owlMode == OCARINA_MODE_WARP_TO_PIRATES_FORTRESS) {
             play->nextEntrance = ENTRANCE(PIRATES_FORTRESS_EXTERIOR, 7);
         } else if (owlMode == OCARINA_MODE_WARP_TO_DEKU_PALACE) {
-            // Expanded Owls diagnostic: normalize the message/Ocarina state before
-            // loading the synthetic Deku Palace owl entrance. If this alone fixes
-            // post-arrival Ocarina use, the stale custom warp mode is crossing the
-            // scene transition rather than entrance 11 being malformed.
             play->msgCtx.ocarinaMode = OCARINA_MODE_NONE;
             play->nextEntrance = ENTRANCE(DEKU_PALACE, 11);
         } else {

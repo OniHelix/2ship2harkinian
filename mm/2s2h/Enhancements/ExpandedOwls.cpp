@@ -26,9 +26,6 @@ struct ExpandedOwlPlacement {
     s16 installedCsId;
 };
 
-// Exact placements from the validated mm.o2r build. IDs 10-14 are the five
-// expanded owl slots. The low 7 bits of rot.y are replaced with the scene-local
-// ActorCutscene ID when the owl is injected; the remaining rotation bits stay intact.
 static ExpandedOwlPlacement sExpandedOwls[] = {
     { SCENE_BOTI, 1, "__OTR__scenes/nonmq/Z2_BOTI/Z2_BOTI",
       { ACTOR_OBJ_WARPSTONE, { 118, 323, -2108 }, { 7, 22, 127 }, 10 }, -1 },
@@ -138,10 +135,6 @@ s16 InstallExpandedOwlCutscene(ExpandedOwlPlacement& owl) {
         return -1;
     }
 
-    // Proven by the Astral Observatory test: the first Great Bay camera record
-    // is a world-space point. Keep its native owl-relative (-41,+35,+63)
-    // offset by translating it from the template owl to this owl. The remaining
-    // camera records are control/terminator data and are copied unchanged.
     templateData.camera.actorCsCamFuncData[0].x += owl.actor.pos.x - templateData.sourceOwl.pos.x;
     templateData.camera.actorCsCamFuncData[0].y += owl.actor.pos.y - templateData.sourceOwl.pos.y;
     templateData.camera.actorCsCamFuncData[0].z += owl.actor.pos.z - templateData.sourceOwl.pos.z;
@@ -174,8 +167,6 @@ s16 InstallExpandedOwlCutscene(ExpandedOwlPlacement& owl) {
     cameras->csCamera.push_back(templateData.camera);
     cutscenes->entries.push_back(templateData.entry);
 
-    // Vector insertion can move the backing storage. Refresh the live pointers
-    // exactly as in the runtime-confirmed Astral implementation.
     gPlayState->actorCsCamList = reinterpret_cast<ActorCsCamInfo*>(cameras->csCamera.data());
     CutsceneManager_Init(gPlayState, reinterpret_cast<ActorCutscene*>(cutscenes->entries.data()),
                          static_cast<s16>(cutscenes->entries.size()));

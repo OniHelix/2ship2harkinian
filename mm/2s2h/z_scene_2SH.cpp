@@ -3,7 +3,6 @@
 #include <ship/resource/type/Blob.h>
 #include <memory>
 #include <cassert>
-#include <stdio.h>
 #include <ship/utils/StringHelper.h>
 #include <fast/resource/type/DisplayList.h>
 #include <libultraship/bridge/resourcebridge.h>
@@ -48,13 +47,6 @@ void Scene_CommandSpawnList(PlayState* play, SOH::ISceneCommand* cmd) {
     s16 playerObjectId;
     void* objectPtr;
 
-    // Expanded Owls: Deku Palace entrance 11 is a new Song of Soaring destination.
-    // The vanilla scene resource has no twelfth Start Position, so provide the
-    // soaring Player entry directly instead of indexing past the resource's
-    // 11-entry Start Position list. ActorEntry rotation fields are packed:
-    // rot.y high 9 bits encode the 233-degree arrival yaw, while its low 7 bits
-    // encode ActorCutscene ID 8 (Deku Palace's vanilla CS_CAM_ID_GLOBAL_SONG_WARP).
-    // This lets Player inherit the native owl-warp cutscene chain and cleanup.
     static ActorEntry sExpandedOwlDekuPalaceStart = {
         0, { -196, 0, 3060 }, { 7, (s16)0x7480, 0x7F }, PLAYER_PARAMS(0xFF, PLAYER_START_MODE_OWL),
     };
@@ -136,16 +128,6 @@ void Scene_CommandWindSettings(PlayState* play, SOH::ISceneCommand* cmd) {
 void Scene_CommandEntranceList(PlayState* play, SOH::ISceneCommand* cmd) {
     SOH::SetEntranceList* list = (SOH::SetEntranceList*)cmd;
 
-    // Diagnostic only: log every Observatory entrance-list assignment, including alternate headers.
-    if (play->sceneId == SCENE_TENMON_DAI) {
-        FILE* diag = fopen("expanded-owl-room-diagnostic.txt", "a");
-        if (diag != nullptr) {
-            fprintf(diag, "EntranceList BEFORE: layer=%d curSpawn=%d count=%zu index3=%d\\n",
-                    gSaveContext.sceneLayer, play->curSpawn, list->entrances.size(),
-                    list->entrances.size() > 3 ? (int)list->entrances[3].room : -1);
-            fclose(diag);
-        }
-    }
 
     // Append new scene-local entries without replacing any vanilla entrance.
     s32 owlSpawn = -1;
@@ -166,16 +148,6 @@ void Scene_CommandEntranceList(PlayState* play, SOH::ISceneCommand* cmd) {
         list->entrances[3].room = 1;
     }
     play->setupEntranceList = (EntranceEntry*)list->GetRawPointer();
-    if (play->sceneId == SCENE_TENMON_DAI) {
-        FILE* diag = fopen("expanded-owl-room-diagnostic.txt", "a");
-        if (diag != nullptr) {
-            fprintf(diag, "EntranceList AFTER: layer=%d curSpawn=%d count=%zu index3=%d ptr=%p\\n",
-                    gSaveContext.sceneLayer, play->curSpawn, list->entrances.size(),
-                    list->entrances.size() > 3 ? (int)list->entrances[3].room : -1,
-                    (void*)play->setupEntranceList);
-            fclose(diag);
-        }
-    }
 
 }
 
@@ -430,13 +402,6 @@ void Scene_CommandCutsceneScriptList(PlayState* play, SOH::ISceneCommand* cmd) {
 static bool shouldEndSceneCommands = false;
 void Scene_CommandAltHeaderList(PlayState* play, SOH::ISceneCommand* cmd) {
     SOH::SetAlternateHeaders* headers = (SOH::SetAlternateHeaders*)cmd;
-    if (play->sceneId == SCENE_TENMON_DAI) {
-        FILE* diag = fopen("expanded-owl-room-diagnostic.txt", "a");
-        if (diag != nullptr) {
-            fprintf(diag, "AltHeader: layer=%d\\n", gSaveContext.sceneLayer);
-            fclose(diag);
-        }
-    }
 
 
     if (gSaveContext.sceneLayer != 0) {
