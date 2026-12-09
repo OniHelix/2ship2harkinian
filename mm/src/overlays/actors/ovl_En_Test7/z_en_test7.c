@@ -678,7 +678,7 @@ void EnTest7_WarpCsWarp(EnTest7* this, PlayState* play) {
             play->nextEntrance = ENTRANCE(IKANA_GRAVEYARD, 6);
         } else if (owlMode == OCARINA_MODE_WARP_TO_ASTRAL_OBSERVATORY) {
             play->nextEntrance = ENTRANCE(ASTRAL_OBSERVATORY, 3);
-        } else if (owlMode == OCARINA_MODE_WARP_TO_GORON_SHRINE) {
+        } else if (owlMode == OCARINA_MODE_WARP_TO_GORON_SHOP) {
             play->nextEntrance = ENTRANCE(GORON_SHOP, 1);
         } else if (owlMode == OCARINA_MODE_WARP_TO_PIRATES_FORTRESS) {
             play->nextEntrance = ENTRANCE(PIRATES_FORTRESS_EXTERIOR, 7);
