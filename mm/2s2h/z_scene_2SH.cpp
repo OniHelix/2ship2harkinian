@@ -51,7 +51,6 @@ void Scene_CommandSpawnList(PlayState* play, SOH::ISceneCommand* cmd) {
         0, { -196, 0, 3060 }, { 7, (s16)0x7480, 0x7F }, PLAYER_PARAMS(0xFF, PLAYER_START_MODE_OWL),
     };
 
-    // Dedicated soaring Player Starts, separate from the vanilla entrance list.
     static ActorEntry sExpandedOwlStarts[] = {
         { 0, { 118, 323, -2050 }, { 7, (s16)0x5A00, 0x7F }, PLAYER_PARAMS(0xFF, PLAYER_START_MODE_OWL) },
         { 0, { -3, -129, -365 }, { 7, (s16)0x5A00, 0x7F }, PLAYER_PARAMS(0xFF, PLAYER_START_MODE_OWL) },
@@ -129,7 +128,6 @@ void Scene_CommandEntranceList(PlayState* play, SOH::ISceneCommand* cmd) {
     SOH::SetEntranceList* list = (SOH::SetEntranceList*)cmd;
 
 
-    // Append new scene-local entries without replacing any vanilla entrance.
     s32 owlSpawn = -1;
     u8 owlRoom = 0;
     if (play->sceneId == SCENE_BOTI) { owlSpawn = 6; owlRoom = 1; }
@@ -143,7 +141,6 @@ void Scene_CommandEntranceList(PlayState* play, SOH::ISceneCommand* cmd) {
         list->entrances.resize(static_cast<size_t>(owlSpawn) + 1, entry);
         list->numEntrances = static_cast<uint32_t>(list->entrances.size());
     }
-    // The Observatory resource may already have index 3; explicitly set our owl arrival room.
     if (play->sceneId == SCENE_TENMON_DAI && list->entrances.size() > 3) {
         list->entrances[3].room = 1;
     }
