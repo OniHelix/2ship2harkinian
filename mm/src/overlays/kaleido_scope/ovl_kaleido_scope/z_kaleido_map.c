@@ -23,7 +23,6 @@ extern f32 sOwlWarpWorldMapCursorsX[];
 extern f32 sOwlWarpWorldMapCursorsY[];
 
 #define EXPANDED_OWL_WARP_DEKU_PALACE OWL_WARP_DEKU_PALACE
-// Navigation order is independent of the persistent owl IDs.
 const s16 sOwlWarpCursorOrder[OWL_WARP_PIRATES_FORTRESS + 1] = {
     OWL_WARP_PIRATES_FORTRESS,
     OWL_WARP_GREAT_BAY_COAST,
@@ -64,7 +63,6 @@ static void Ship_MoveOwlWarpCursor(PauseContext* pauseCtx, s16 direction) {
         }
     }
 
-    // Preserve the port's recovery behavior when no selectable owl exists.
     Ship_HandleConsoleCrashAsReset();
 }
 
@@ -843,7 +841,6 @@ void KaleidoScope_DrawWorldMap(PlayState* play) {
             if (pauseCtx->worldMapPoints[i]) {
                 Vtx* owlVtx = &pauseCtx->mapPageVtx[(QUAD_MAP_PAGE_WORLD_WARP_FIRST + i) * 4];
                 if (i == OWL_WARP_MOUNTAIN_VILLAGE) {
-                    // Offset only the rendered icon; leave the original quad and cursor intact.
                     Vtx* adjustedVtx = GRAPH_ALLOC(play->state.gfxCtx, sizeof(Vtx) * 4);
                     for (s32 vertex = 0; vertex < 4; vertex++) {
                         adjustedVtx[vertex] = owlVtx[vertex];
@@ -856,11 +853,9 @@ void KaleidoScope_DrawWorldMap(PlayState* play) {
             }
         }
 
-        // Expanded owl icons use cloned vanilla quads.  No out-of-bounds
-        // mapPageVtx access: vanilla only allocates ten owl quads.
         const struct {
             s16 owl;
-            s16 region; // -1 means use explicit cursor coordinates
+            s16 region;
         } expandedOwlIcons[] = {
             { OWL_WARP_IKANA_GRAVEYARD, REGION_IKANA_GRAVEYARD },
             { OWL_WARP_ASTRAL_OBSERVATORY, -1 },
@@ -884,9 +879,6 @@ void KaleidoScope_DrawWorldMap(PlayState* play) {
                     (QUAD_MAP_PAGE_WORLD_REGION_FIRST + expandedOwlIcons[icon].region) * 4];
                 centerX = (regionVtx[0].v.ob[0] + regionVtx[1].v.ob[0]) / 2;
                 centerY = (regionVtx[0].v.ob[1] + regionVtx[2].v.ob[1]) / 2;
-                // Deku Palace: use the native map dot as the anchor and apply
-                // a small, independent alignment adjustment for the gold owl
-                // icon relative to the four blue selection-cursor corners.
                 if (owlId == OWL_WARP_DEKU_PALACE) {
                     const s16 DEKU_PALACE_ICON_OFFSET_X = -9;
                     const s16 DEKU_PALACE_ICON_OFFSET_Y = -4;
@@ -896,13 +888,10 @@ void KaleidoScope_DrawWorldMap(PlayState* play) {
                     centerX += 1;
                 }
             } else {
-                // Vanilla owl X/Y cursor positions correspond to world-map
-                // coordinates with the same origin as the existing quads.
                 centerX = sourceCenterX + (s16)(sOwlWarpWorldMapCursorsX[owlId] -
                                                  sOwlWarpWorldMapCursorsX[OWL_WARP_GREAT_BAY_COAST]);
                 centerY = sourceCenterY + (s16)(sOwlWarpWorldMapCursorsY[owlId] -
                                                  sOwlWarpWorldMapCursorsY[OWL_WARP_GREAT_BAY_COAST]);
-                // Pirates' Fortress: align the gold owl icon with its blue cursor.
                 if (owlId == OWL_WARP_PIRATES_FORTRESS) {
                     centerX -= 3;
                     centerY += 7;
@@ -1024,11 +1013,11 @@ u16 sOwlWarpPauseItems[] = {
     ITEM_MAP_POINT_SOUTHERN_SWAMP,   // OWL_WARP_SOUTHERN_SWAMP
     ITEM_MAP_POINT_IKANA_CANYON,     // OWL_WARP_IKANA_CANYON
     ITEM_MAP_POINT_STONE_TOWER,      // OWL_WARP_STONE_TOWER
-    ITEM_MAP_POINT_IKANA_GRAVEYARD, // OWL_WARP_IKANA_GRAVEYARD
-    ITEM_MAP_POINT_GREAT_BAY + 17, // OWL_WARP_ASTRAL_OBSERVATORY
-    ITEM_MAP_POINT_DEKU_PALACE,       // OWL_WARP_DEKU_PALACE
-    ITEM_MAP_POINT_GREAT_BAY + 18, // OWL_WARP_GORON_SHOP (Goron Shop)
-    ITEM_MAP_POINT_GREAT_BAY + 16, // OWL_WARP_PIRATES_FORTRESS
+    ITEM_MAP_POINT_IKANA_GRAVEYARD,
+    ITEM_MAP_POINT_GREAT_BAY + 17,
+    ITEM_MAP_POINT_DEKU_PALACE,
+    ITEM_MAP_POINT_GREAT_BAY + 18,
+    ITEM_MAP_POINT_GREAT_BAY + 16,
 };
 
 // 2S2H [Enhancement] Same as KaleidoScope_UpdateWorldMapCursor but with behavior and controls inverted to account for

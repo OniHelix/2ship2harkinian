@@ -54,8 +54,6 @@ void func_800F4A10(PlayState* play) {
             }
         }
     } else {
-        // 0x0E through 0x00; never select reserved 0x0F.
-        // Descending scan preserves vanilla's lowest-activated-ID selection.
         for (i = OWL_WARP_PIRATES_FORTRESS; i >= OWL_WARP_GREAT_BAY_COAST; i--) {
             if ((gSaveContext.save.saveInfo.playerData.owlActivationFlags >> i) & 1) {
                 pauseCtx->worldMapPoints[i] = true;

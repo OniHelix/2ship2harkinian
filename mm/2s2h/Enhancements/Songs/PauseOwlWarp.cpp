@@ -121,7 +121,6 @@ static void UpdateCursorForOwlWarpPoints(PauseContext* pauseCtx) {
             }
         }
 
-        // Use the shared linear order, with page arrows at the ends instead of wrapping.
         if (pauseCtx->cursorSpecialPos == 0 && !entering &&
             CVarGetInteger("gEnhancements.Songs.BetterOwlWarpMenu", 0)) {
             if (BetterOwlWarp_IsCutoffOnSide(oldCursorPoint, pauseCtx)) {
@@ -184,7 +183,6 @@ static void HandlePauseOwlWarp(PauseContext* pauseCtx) {
         pauseCtx->worldMapPoints[i] = i <= OWL_WARP_PIRATES_FORTRESS &&
             ((gSaveContext.save.saveInfo.playerData.owlActivationFlags >> i) & 1);
     }
-    // Preserve the vanilla index-warp fallback when only the reserved owl bit is set.
     if (gSaveContext.save.saveInfo.playerData.owlActivationFlags == (1 << 15)) {
         for (int i = REGION_GREAT_BAY; i < REGION_STONE_TOWER; i++) {
             if ((gSaveContext.save.saveInfo.regionsVisited >> i) & 1) {
