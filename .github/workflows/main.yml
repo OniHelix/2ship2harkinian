@@ -74,15 +74,6 @@ jobs:
         path: 2ship.o2r
         retention-days: 3
 
-  macos-runner-diagnostic:
-    runs-on: macos-15
-    steps:
-    - name: Inspect macOS runner
-      run: |
-        sw_vers
-        uname -m
-        xcodebuild -version
-
   build-macos:
     needs: generate-2ship-otr
     runs-on: macos-15
