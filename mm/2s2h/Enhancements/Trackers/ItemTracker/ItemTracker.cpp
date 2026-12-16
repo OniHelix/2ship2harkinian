@@ -153,8 +153,9 @@ TrackerImageObject GetImageObject(TrackerItemType itemType, u32 itemId) {
                     std::dynamic_pointer_cast<Fast::Fast3dGui>(Ship::Context::GetRawInstance()->GetWindow()->GetGui())
                         ->GetTextureByName(texturePath);
             }
-            if (randoItemId >= RI_OWL_CLOCK_TOWN_SOUTH && randoItemId <= RI_OWL_ZORA_CAPE) {
-                trackerImageObject.textureDimensions.y = 24.0f;
+            const auto& owlItems = Rando::StaticData::StartingItemsMap.at(STARTING_ITEMS_OWL);
+            if (std::find(owlItems.begin(), owlItems.end(), randoItemId) != owlItems.end()) {
+                trackerImageObject.textureDimensions.y = ITEM_TEXTURE_SIZE * 0.5f;
             } else if (randoItemId >= RI_SONG_DOUBLE_TIME && randoItemId <= RI_SONG_TIME) {
                 trackerImageObject.textureDimensions.x = 32.0f;
             }

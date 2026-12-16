@@ -167,6 +167,12 @@ typedef enum OcarinaMode {
     /* 0x2E */ OCARINA_MODE_WARP_TO_PIRATES_FORTRESS
 } OcarinaMode;
 
+static inline s32 OcarinaMode_IsWarp(u16 mode) {
+    return ((mode >= OCARINA_MODE_WARP_TO_GREAT_BAY_COAST) && (mode <= OCARINA_MODE_WARP_TO_ENTRANCE)) ||
+           (mode == OCARINA_MODE_WARP_TO_DEKU_PALACE) ||
+           ((mode >= OCARINA_MODE_WARP_TO_IKANA_GRAVEYARD) && (mode <= OCARINA_MODE_WARP_TO_PIRATES_FORTRESS));
+}
+
 typedef enum OcarinaButtonIndex {
     /*  0 */ OCARINA_BTN_A,
     /*  1 */ OCARINA_BTN_C_DOWN,

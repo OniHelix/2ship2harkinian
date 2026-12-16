@@ -422,21 +422,15 @@ void LoadAvailableWindows() {
         .items = GetItemsFromRange(TRACKER_ITEM_RANDO, RI_SOUL_ENEMY_ALIEN, RI_SOUL_ENEMY_WOLFOS),
     });
 
-    itemTrackerGroupsAvailable.push_back(TrackerGroup{ .name = "Owl Statues",
-                                                       .columns = 5,
-                                                       .scale = 1.0f,
-                                                       .items = {
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_CLOCK_TOWN_SOUTH },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_MILK_ROAD },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_SOUTHERN_SWAMP },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_WOODFALL },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_MOUNTAIN_VILLAGE },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_SNOWHEAD },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_GREAT_BAY_COAST },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_ZORA_CAPE },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_IKANA_CANYON },
-                                                           { TRACKER_ITEM_RANDO, RI_OWL_STONE_TOWER },
-                                                       } });
+    itemTrackerGroupsAvailable.push_back(TrackerGroup{
+        .name = "Owl Statues",
+        .columns = 5,
+        .scale = 1.0f,
+        .items = {},
+    });
+    for (RandoItemId owl : Rando::StaticData::StartingItemsMap.at(STARTING_ITEMS_OWL)) {
+        itemTrackerGroupsAvailable.back().items.emplace_back(TRACKER_ITEM_RANDO, owl);
+    }
 
     itemTrackerGroupsAvailable.push_back(TrackerGroup{
         .name = "Time",

@@ -2283,12 +2283,16 @@ void Message_LoadTime(PlayState* play, u16 curChar, s32* offset, f32* arg3, s16*
     { 0x8343, 0x834A, 0x815B, 0x8369, 0x8C6B, 0x924A }
 #define STONE_TOWER_STR \
     { 0x838D, 0x8362, 0x834E, 0x8372, 0x838B }
-// Expanded owl names use ASCII-compatible glyph codes in this port table.
-#define IKANA_GRAVEYARD_STR { 'I', 'k', 'a', 'n', 'a', ' ', 'G', 'r', 'a' }
-#define ASTRAL_OBSERVATORY_STR { 'A', 's', 't', 'r', 'a', 'l', ' ', 'O', 'b' }
-#define DEKU_PALACE_STR { 'D', 'e', 'k', 'u', ' ', 'P', 'a', 'l', 'a' }
-#define GORON_SHRINE_STR { 'G', 'o', 'r', 'o', 'n', ' ', 'S', 'h', 'o' }
-#define PIRATES_FORTRESS_STR { 'P', 'i', 'r', 'a', 't', 'e', 's', 0x27, ' ' }
+#define IKANA_GRAVEYARD_STR \
+    { 0x8343, 0x834A, 0x815B, 0x8369, 0x82CC, 0x95E6, 0x8FEA }
+#define ASTRAL_OBSERVATORY_STR \
+    { 0x9356, 0x95B6, 0x8ACF, 0x91AA, 0x8F8A }
+#define DEKU_PALACE_STR \
+    { 0x8366, 0x834E, 0x8369, 0x8362, 0x8363, 0x82CC, 0x8FE9 }
+#define GORON_SHOP_STR \
+    { 0x8353, 0x838D, 0x8393, 0x82CC, 0x9358 }
+#define PIRATES_FORTRESS_STR \
+    { 0x8A43, 0x91AF, 0x82CC, 0x8DD4 }
 #define ENTRANCE_STR \
     { 0x93FC, 0x82E8, 0x8CFB }
 
@@ -2307,7 +2311,7 @@ u16 sOwlWarpTextJPN[OWL_WARP_MAX][9] = {
     IKANA_GRAVEYARD_STR,    // OWL_WARP_IKANA_GRAVEYARD
     ASTRAL_OBSERVATORY_STR, // OWL_WARP_ASTRAL_OBSERVATORY
     DEKU_PALACE_STR,        // OWL_WARP_DEKU_PALACE
-    GORON_SHRINE_STR,       // OWL_WARP_GORON_SHOP
+    GORON_SHOP_STR,         // OWL_WARP_GORON_SHOP
     PIRATES_FORTRESS_STR,   // OWL_WARP_PIRATES_FORTRESS
     { 0 },                   // OWL_WARP_WEST_CLOCK_TOWN_SAVE (reserved, non-selectable)
     ENTRANCE_STR,           // OWL_WARP_ENTRANCE
@@ -2325,11 +2329,11 @@ s16 sOwlWarpTextLengthJPN[OWL_WARP_MAX] = {
     2, // OWL_WARP_SOUTHERN_SWAMP
     6, // OWL_WARP_IKANA_CANYON
     5, // OWL_WARP_STONE_TOWER
-    9, // OWL_WARP_IKANA_GRAVEYARD (truncated JPN fallback)
-    9, // OWL_WARP_ASTRAL_OBSERVATORY (truncated JPN fallback)
-    9, // OWL_WARP_DEKU_PALACE (truncated JPN fallback)
-    9, // OWL_WARP_GORON_SHOP (truncated JPN fallback)
-    9, // OWL_WARP_PIRATES_FORTRESS (truncated JPN fallback)
+    7, // OWL_WARP_IKANA_GRAVEYARD
+    5, // OWL_WARP_ASTRAL_OBSERVATORY
+    7, // OWL_WARP_DEKU_PALACE
+    5, // OWL_WARP_GORON_SHOP
+    4, // OWL_WARP_PIRATES_FORTRESS
     0, // OWL_WARP_WEST_CLOCK_TOWN_SAVE
     3, // OWL_WARP_ENTRANCE
 };

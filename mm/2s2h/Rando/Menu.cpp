@@ -758,7 +758,8 @@ static void DrawCheckPoolTab() {
         PoolCountSuffix(it != counts.end() ? it->second : 0);
     }
     CheckPoolCheckbox("Owl Statues", RO_SHUFFLE_OWL_STATUES, RCTYPE_OWL,
-                      "Activating an owl statue is a check. Song of Soaring destinations are unaffected.");
+                      "Activating an owl statue gives a randomized reward. Collect each owl statue item to unlock "
+                      "its Song of Soaring destination.");
     CheckPoolCheckbox("Shops", RO_SHUFFLE_SHOPS, RCTYPE_SHOP,
                       "Items sold in shops are checks, with randomized prices.\n\nThe Curiosity Shop special item "
                       "and the Bomb Shop's bomb bags are always shuffled, even with this off.");
