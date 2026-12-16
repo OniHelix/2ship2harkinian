@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "2s2h/GameInteractor/GameInteractor.h"
 #include "2s2h/ShipInit.hpp"
@@ -6,6 +7,8 @@
 extern "C" {
 #include "variables.h"
 #include "overlays/actors/ovl_En_Test7/z_en_test7.h"
+
+extern u16 sCursorPointsToOcarinaModes[];
 }
 
 #define CVAR_NAME "gEnhancements.Songs.SkipSoaringCutscene"
@@ -27,7 +30,16 @@ static void SkipSoaringCutscene(Actor* actor, bool* should) {
             PLAYER_PARAMS(gSaveContext.respawn[RESPAWN_MODE_TOP].playerParams, PLAYER_START_MODE_OWL);
         gSaveContext.respawnFlag = -6;
     } else {
-        gPlayState->nextEntrance = sOwlWarpEntrancesForMods[ocarinaMode - OCARINA_MODE_WARP_TO_GREAT_BAY_COAST];
+        const auto end = sCursorPointsToOcarinaModes + OWL_WARP_WEST_CLOCK_TOWN_SAVE;
+        const auto mode = std::find(sCursorPointsToOcarinaModes, end, ocarinaMode);
+        if (mode == end) {
+            return;
+        }
+
+        if (ocarinaMode == OCARINA_MODE_WARP_TO_DEKU_PALACE) {
+            gPlayState->msgCtx.ocarinaMode = OCARINA_MODE_NONE;
+        }
+        gPlayState->nextEntrance = sOwlWarpEntrancesForMods[mode - sCursorPointsToOcarinaModes];
     }
 
     gPlayState->transitionTrigger = TRANS_TRIGGER_START;
